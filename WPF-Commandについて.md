@@ -2,7 +2,7 @@
 MVVMパターンにおいて、ViewとModelを疎結合にしつつ、イベント処理を行うための仕組み。
 コードビハインドに何も書かなくても処理を実行させられる。
 
-## とりあえず動かしてみる。
+## とりあえず動かしてみる
 【参考】http://takamints.hatenablog.jp/entry/why-using-commands-in-wpf-mvvm
 
 
@@ -79,4 +79,31 @@ MainWindow.xaml
                 Command="{Binding Command01}"/>
     </Grid>
 </Window>
+```
+## Viewの内容を操作してみる
+ViewのWindowにNameを定義してCommandParameterでインスタンスを渡す。
+
+MainWindow.xaml
+```xaml
+<Window x:Class="CommandTest01.MainWindow"
+        ...
+        Name="mainWindow">
+        ...
+        <!-- CommandParameterでこのMainWindowのインスタンスを渡す-->
+        <Button x:Name="button1" Content="Button" HorizontalAlignment="Left" Height="35" Margin="10,50,0,0" VerticalAlignment="Top" Width="91"
+                Command="{Binding Command02}" CommandParameter="{Binding ElementName=mainWindow}"/>
+</Window>
+```
+
+Command02.cs
+```c#
+    public class Command02 : ICommand
+    {
+        ...
+        public void Execute(object parameter)
+        {
+            var mainWindow = parameter as MainWindow;
+            mainWindow.textBox.Text = "Button Clicked!";
+        }
+    }
 ```
